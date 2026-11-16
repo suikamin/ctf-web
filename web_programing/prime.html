@@ -1,0 +1,158 @@
+<!DOCTYPE HTML>
+<html>
+  	<head>
+		<meta charset="utf-8" />
+		<title>素因数分解</title>
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	</head>
+	<body class="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-slate-800">
+		<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 w-full max-w-md">
+			<h1 class="text-xl font-bold mb-4">素因数分解</h1>
+			<div class="flex items-center gap-3 text-lg">
+				<input
+					type="number"
+					min="2"
+					placeholder="数を入力"
+					id="nmb"
+					class="w-36 px-3 py-1.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+				/>
+				<span class="text-slate-500 font-medium">=</span>
+				<div id="answer" class="font-semibold"></div>
+			</div>
+		</div>
+		<script>
+			const inputText = document.querySelector("#nmb");
+			const answer = document.querySelector("#answer");
+			inputText.addEventListener("change", () => {
+				const operand = Number(inputText.value);
+				if (2 <= operand && Number.isInteger(operand)) {
+					let n = operand, m = 0, result = [];
+					for(let i = 2; n > 1; i++){
+						if (n % i == 0) {
+							for(m = 0; n % i == 0; m++){
+								n = n / i
+							}
+							result.push([i, m]);
+						};
+					};
+					const terms = result.map(([base, exp]) => 
+						exp === 1 ? `${base}` : `${base}<sup>${exp}</sup>` 
+					);
+					const content = `<p>${terms.join("×")}</p>`;
+					answer.innerHTML = content;
+				} else {
+					answer.textContent = "Error"
+				}
+			},false)
+		</script>
+	</body>
+</html>
+
+<!-- 解説
+
+### 1. Tailwind CSS と CDN 呼び出しについて
+
+Tailwind CSS は「ユーティリティファースト」と呼ばれる CSS フレームワーク。
+通常は CSS ファイルに `.card { padding: 24px; ... }` のようにスタイルを定義するが、Tailwind ではあらかじめ用意された小さなクラス（ユーティリティクラス）を HTML タグに直接並べてデザインを組み立てる。
+モダンなWeb開発では、素のCSSを自分で書くことはなかなかない。Tailwindなどの、用意されたテンプレートを使うこと多い。
+そのため、このHTMLにはCSSを一切記述していないが、きれいな画面ができあがっている。
+余力がある人は、これと同じ画面になるように自力でCSSを書いてみても面白いかもしれない。
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+```
+本来 Tailwind CSS は Node.js 環境などでビルドして使うことが多いが、`<head>` 内に上記の CDN（Content Delivery Network：ネットワーク経由でライブラリを配信する仕組み）のスクリプトを1行読み込ませるだけで、インストール不要ですぐにブラウザ上で Tailwind CSS（v4）が使えるようになる。
+	スクリプトが HTML 内のクラス名を自動で読み取り、必要な CSS をその場で生成してくれる。
+	
+---
+	
+### 2. HTML における `class` の書き方
+	
+- **属性名は `class` を使う**
+	React（JSX）では JavaScript の予約語と区別するために `className="..."` と書くが、素の HTML では必ず `class="..."` と記述する。
+- **複数のクラスは半角スペースで区切る**
+CSS のプロパティのように `;`（セミコロン）は付けず、半角スペースで並べる。
+- 例：`class="flex items-center gap-3 text-lg"`
+- `flex`：要素を横並び（Flexbox）にする
+- `items-center`：上下方向の中央に揃える
+- `gap-3`：要素同士の間隔をあける
+- `text-lg`：文字サイズを少し大きくする
+- 例：`focus:ring-2` のように `状態:クラス名` と書くと、「フォーカスされたときだけ枠を光らせる」といった状態変化もクラス名だけで表現できる。
+
+---
+
+### 3. `<script>` 内の重要構文（三項演算子・`${}`・`innerHTML`）
+	
+	#### ① 三項演算子（条件演算子）
+	`条件式 ? 真(true)のときの値 : 偽(false)のときの値` という形で、`if ... else ...` を1行の「式（値を返すもの）」として簡潔に書ける演算子。
+	
+	```javascript
+	exp === 1 ? `${base}` : `${base}<sup>${exp}</sup>`
+	```
+	ここでは「指数 `exp` が `1` と等しいか？」を判定している。
+	- `true`（指数が 1）なら：肩の数字を省略して `${base}`（例：`2`）を返す
+	- `false`（指数が 2 以上）なら：上付き文字タグを付けた `${base}<sup>${exp}</sup>`（例：`2<sup>3</sup>`）を返す
+	
+	#### ② テンプレートリテラルと `${}`
+	文字列をシングルクォートやダブルクォートではなく、バッククォートで囲む記法を「テンプレートリテラル」と呼ぶ。
+	バッククォートの中で `${変数や式}` と書くと、その部分に変数の中身や計算結果を直接埋め込むことができる。
+	Pythonのf文字と同じである。
+	
+	```javascript
+	// 従来の + を使った文字列結合
+	const content = "<p>" + terms.join("×") + "</p>";
+	
+	// テンプレートリテラル（${}）を使った書き方
+	const content = `<p>${terms.join("×")}</p>`;
+	```
+	`+` で繋ぐよりもタグの構造や完成形の文字列がひと目でわかりやすくなる。
+	
+	#### ③ `innerHTML`
+	HTML 要素（DOM 要素）の中にある「HTML 構造そのもの」を取得・書き換えできるプロパティ。
+	
+	```javascript
+	answer.innerHTML = content;
+	```
+	これで `<div id="answer"></div>` の中身が `<p>2<sup>2</sup>×3</p>` に書き換わる。
+	- **なぜ `innerHTML` を使うのか？**
+	今回の結果には上付き文字を表す `<sup>` タグや `<p>` タグが含まれている。
+		もし文字だけを扱う `answer.textContent = content;` を使うと、タグが単なる文字として扱われ、画面にそのまま `<p>2<sup>2</sup>×3</p>` と表示されてしまう。
+		`innerHTML` を使うことで、ブラウザが `<sup>` を HTML タグとして解釈し、「$2^2 \times 3$」のように上付き文字として描画してくれる。
+
+---
+
+### 4. .map()とnew Map
+
+	.mapは配列のすべての要素に対して指定したコールバック関数を実行し、その結果（戻り値）を集めた「新しい配列」を生成して返すメソッド。
+
+	```
+	const newArray = array.map((element, index, array) => {
+		// 変換処理
+		return 変換後の値;
+	});
+
+	第1引数（element）: 処理中の現在の要素（必須）
+
+	第2引数（index）: 処理中の要素のインデックス（任意）
+
+	第3引数（array）: 元の配列自身（任意）
+	```
+
+	ここでは、第１引数に配列[base, exp]を渡して、resultから取り出した一つ一つの配列をここに入れるようにする。
+
+	また、引っかかりやすいのは、アロー関数 （() => {}） は、 `() => `と記述すると、ワンライナーに限られるが、returnを記述する必要はなく、結果が自動的に返される。
+	一方で、`() => {}`と記述すると、{}の中身はすべて関数とみなされて、returnを記述しなければ、返り値が返ることはない。
+
+	そして最後に、一番面倒くさいのが、JavaScriptには `Map`というオブジェクトが存在し、.map()メソッドと同じ名前であるが、機能はことなることである。
+
+	Mapはキー・バリューで管理するオブジェクトで、辞書型と似ているが、どちらかというと辞書型の拡張で、["キー", "バリュー"]という配列で保存される。
+	キーやバリューは整数でも文字列でもオブジェクトでもundefinedでも何でもよい。
+
+---
+
+## 5. アルゴリズム部分について
+
+	私が適当に考えたアルゴリズムなので、もっといいものがあるのかもしれません。
+	みなさんはどんなアルゴリズムを考えをして、どんな実装をしましたか？
+
+-->

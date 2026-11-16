@@ -1,0 +1,69 @@
+/* ページ全体の背景と配置 */
+body {
+  background-color: #f1f5f9; /* 薄いグレーの背景 */
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center; /* 左右のまんなかに寄せる */
+  align-items: center; /* 上下のまんなかに寄せる */
+  min-height: 100vh; /* 画面の高さいっぱいに広げる */
+  margin: 0;
+}
+
+/* 白いカード枠 */
+.card {
+  background-color: white;
+  padding: 32px 48px; /* 内側の余白 */
+  border-radius: 16px; /* 角を丸くする */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* ふんわりした影 */
+  text-align: center;
+}
+
+h1 {
+  font-size: 22px;
+  color: #1e293b;
+  margin-top: 0;
+}
+
+p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+/* ボタンと数字を横並びにする箱（Flexbox） */
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px; /* ボタンと数字のすき間 */
+}
+
+/* 「いいね！」ボタンのデザイン */
+#likeBtn {
+  background-color: #ff4757;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  padding: 12px 24px; /* 内側の余白でボタンをふっくらさせる */
+  border-radius: 999px; /* カプセル型に丸める */
+  cursor: pointer; /* マウスを乗せたら指マークにする */
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+/* ボタンにマウスを乗せたとき */
+#likeBtn:hover {
+  background-color: #ff6b81;
+}
+
+/* ボタンを押した瞬間に少しへこむ動き */
+#likeBtn:active {
+  transform: scale(0.95);
+}
+
+/* カウント数字のデザイン */
+#likeCount {
+  font-size: 28px;
+  font-weight: bold;
+  color: #334155;
+  min-width: 32px;
+}

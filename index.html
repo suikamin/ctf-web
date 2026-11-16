@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>web-learning</title>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    </head>
+    <body>
+        <template id="md">
+            # Web-Learning with CTF Archive
+
+            Web fundamentals and security curriculum for CTF.\
+            Read in the following order:
+
+            ---
+
+            - [Web Introduction](./web_introduction/index.pdf)
+            - [Web Programming](./web_programing)
+            - [Web Server](./web_server)
+            - [Node.js](./nodejs/index.pdf)
+            - [Flask](./flask)
+            - [Docker](./docker)
+
+            ---
+
+            © 2026 suikamin@github. All rights reserved.
+        </template>
+
+        <main id="content"></main>
+
+        <script>
+            const template = document.querySelector('#md');
+            const content = document.querySelector('#content');
+
+            const rawMd = template.innerHTML
+                .split('\n')
+                .map(line => line.trimStart())
+                .join('\n');
+
+            const renderedHtml = marked.parse(rawMd);
+
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = renderedHtml;
+            content.appendChild(wrapper);
+        </script>
+    </body>
+</html>

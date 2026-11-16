@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.swp
+.vscode/
+.idea/
+node_modules/
+EOF
+*.zip
+*.tar.gz
