@@ -1,0 +1,18 @@
+web_programing 権利・出典情報
+================================
+
+対象: index.html, index.pdf, slides.md, slides.html, prime.html, いいねカウンター/
+
+1. 著作権とAI利用について
+- 構成・編集および独自の課題実装・解説部分（prime.html の解説や
+  いいねカウンター等）の権利は © 2026 suikamin@github に帰属します。
+- 文章の執筆補助や一部図版の作成に生成AIを利用しています。生成AIが自律的に
+  生成した文章・画像部分については、排他的な著作権を主張しません。
+
+2. 外部リソース・画像について
+- slides.md / slides.html 内の一部の図解画像
+  (Gemini_Generated_Image_sw9fv0sw9fv0sw9f.jpg): Google Gemini で生成。
+- 通信例で使用しているテストAPI: JSONPlaceholder
+  (https://jsonplaceholder.typicode.com/)
+- prime.html は Tailwind CSS CDN、index.html は Water.css CDN を読み込んでいます。
+- slides.html に含まれる Reveal.js 等OSSライブラリの権利は各作者に帰属します。

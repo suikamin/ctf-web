@@ -1,0 +1,18 @@
+web_server 権利・出典情報
+================================
+
+対象: index.html, slides.md, スライド1.JPG, serverintro_slides_files/
+（※ 補足資料 doc.html は削除済み）
+
+1. 著作権とAI利用について
+- 資料全体の構成・編集・図解および検証は suikamin@github が行い、
+  一部の文章や図表（Mermaid図等）の作成補助に生成AIを利用しています。
+- 著者による構成・編集・創作部分の権利は © 2026 suikamin@github に帰属します。
+  生成AIが自律的に生成した文章部分については、排他的な著作権を主張しません。
+
+2. 外部素材・同梱ライブラリについて
+- スライド1.JPG 内のアイコン素材の権利は、各素材の提供元に帰属します。
+- slides.md 内のコード例では Express（MIT License）およびドキュメント用ドメイン
+  example.com を使用しています。
+- serverintro_slides_files/ に同梱されている Reveal.js やフォント等のライセンスは、
+  同ディレクトリ内の各 LICENSE ファイルおよびファイル内表記に従います。

@@ -1,0 +1,26 @@
+flask 権利・出典情報
+================================
+
+対象: index.html (「サーバー言語プログラミング Flask入門」), index.md
+
+1. 著作権とAI利用について
+- 講義構成・導入および実装解説は suikamin@github が作成し、
+  フレームワーク比較や内部仕様（リクエストコンテキスト、WSGI/Gunicorn等）の
+  執筆補助に生成AIを利用しています。
+- 著者による構成・編集・創作部分の権利は © 2026 suikamin@github に帰属します。
+  生成AIが自律的に生成した説明文部分については、排他的な著作権を主張しません。
+
+2. 出典・補足注記
+原本資料（index.html）の整合性を保つため資料本体は改変せず、以下に補記します。
+
+- AlpacaHack 参照問題:
+  - 「FushigiCrawler」(https://alpacahack.com/challenges/fushigi-crawler)
+  - 「flag-for-switch」(https://alpacahack.com/challenges/flag-for-switch)
+  （問題自体の権利は AlpacaHack および問題作者に帰属します）
+- 本文中の統計記述に関する注記:
+  - 「今の日本国内のサーバーにおいては、およそ７割がPHPで記述されているそうです」
+    の箇所は口頭・伝聞に基づく参考表現であり、一次統計の出典は未記載です
+    （一般に言及されることの多い W3Techs 等の「Webサイト全体のサーバーサイド言語
+    シェア」とは集計対象が異なる点にご留意ください）。
+- 関連ツール・フレームワーク（Python, Flask, Gunicorn, Burp Suite 等）および
+  HTML出力に含まれるOSSライブラリの権利は各権利者に帰属します。

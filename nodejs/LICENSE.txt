@@ -1,0 +1,26 @@
+nodejs 権利・出典情報
+================================
+
+対象: index.pdf (「第4回 WEB サーバーを作ろう」)
+
+1. 著作権とAI利用について
+- 講義構成・解説文・図解および実行画面の権利は © 2026 suikamin@github に帰属します
+  （一部用語説明等で生成AIの補助を利用しています）。
+
+2. 引用・外部スクリーンショットの出典
+原本資料（index.pdf）の整合性を保つため資料本体は改変せず、引用元の出典を
+以下に明記します。
+
+- AlpacaHack 問題・画面・ソースコードの引用 (p.4–5, p.7–9):
+  - p.4, p.7–9: AlpacaHack「Fushigi-crawler」
+    https://alpacahack.com/challenges/fushigi-crawler
+    （p.7 のファイル構成、p.8 の Web UI、p.9 の bot/index.js の画面は、
+    解説目的で上記問題から引用しています。原権利は AlpacaHack および
+    問題作者に帰属します）
+  - p.5: AlpacaHack「welcome」「bars」
+    https://alpacahack.com/challenges/welcome/
+    https://alpacahack.com/challenges/bars
+- Node.js 公式サイトのスクリーンショット (p.15):
+  - 出典: https://nodejs.org/ja/download （OpenJS Foundation / Node.js）
+- その他言及ツール・サービス:
+  - cURL, Docker, Cloudflare Tunnel (cloudflared), Webhook.site (https://webhook.site)

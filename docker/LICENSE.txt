@@ -1,0 +1,20 @@
+docker 権利・出典情報
+================================
+
+対象: index.md, index.html, docker_template/
+
+1. 著作権とAI利用について
+- 演習設計・構成・CTF向け加筆およびサンプルコード（docker_template/）は
+  suikamin@github が作成・検証し、Dockerfile / Compose / JSON・YAML /
+  Linuxカーネル機構等の解説執筆補助に生成AIを利用しています。
+- 著者による構成・編集・加筆部分および docker_template/ の権利は
+  © 2026 suikamin@github に帰属します（docker_template/package.json 内は ISC）。
+  生成AIが自律的に生成した解説文については、排他的な著作権を主張しません。
+
+2. 引用・外部リソースについて
+- `man sh` の出力抜粋 (index.md 227–234行目):
+  POSIX / Linux の `sh` マニュアルページからの引用。
+- フラグ例示 (index.md 190行目 `Alpaca{REDACTED}`):
+  AlpacaHack の形式に倣った記述例。
+- Docker / Express / Redis / Linux 等、言及している技術・パッケージおよび
+  HTML出力に含まれるOSSライブラリの権利は各開発元・権利者に帰属します。

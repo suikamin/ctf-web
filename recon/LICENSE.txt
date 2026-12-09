@@ -1,0 +1,20 @@
+recon 権利・出典情報
+================================
+
+対象: index.md, index.html, public/wappalyzer.png
+
+1. 著作権とAI利用について
+- 本資料の構成・文章・解説および自作の演習サーバー
+  （https://github.com/suikamin/recon_ctfserver）とオリジナル問題（CLPWN{...}）は
+  suikamin@github が制作しました（robots.txt / sitemap.xml / manifest.json 等の
+  一部補足説明に生成AIの補助を利用しています）。
+- 著者による創作・編集部分の権利は © 2026 suikamin@github に帰属します。
+  生成AIが自律的に生成した補足文については、排他的な著作権を主張しません。
+
+2. 画像・外部ツールの権利情報
+- public/wappalyzer.png:
+  ブラウザ拡張機能「Wappalyzer」の画面スクリーンショットです。
+  Wappalyzer の名称・ロゴ・UI および表示されている各技術アイコン
+  （Express, Node.js, jsDelivr）の権利はそれぞれの権利者に帰属します。
+- 言及しているツール（cURL, Burp Suite, ffuf, gobuster）および
+  HTML出力に含まれるOSSライブラリの権利は各権利者に帰属します。
